@@ -5,6 +5,10 @@ import { drizzle } from "drizzle-orm/better-sqlite3";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 import * as schema from "./schema";
 
+/** Where the app keeps the database and its copies of the products' repos. */
+export const dataFolder = () =>
+  path.resolve(/* turbopackIgnore: true */ process.env.DATA_FOLDER ?? "data");
+
 /** Opens the database file, creating it and applying new migrations if needed. */
 export function openDatabase(file: string) {
   if (file !== ":memory:") {
@@ -25,7 +29,7 @@ const store = globalThis as typeof globalThis & { appDatabase?: AppDatabase };
 
 export function getDatabase(): AppDatabase {
   store.appDatabase ??= openDatabase(
-    process.env.DATABASE_FILE ?? path.join("data", "product-team.db"),
+    path.join(dataFolder(), "product-team.db"),
   );
   return store.appDatabase;
 }
