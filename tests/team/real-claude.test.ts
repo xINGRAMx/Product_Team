@@ -1,4 +1,5 @@
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, writeFileSync } from "node:fs";
+import { rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { query } from "@anthropic-ai/claude-agent-sdk";
@@ -21,14 +22,17 @@ beforeEach(() => {
   db = openDatabase(":memory:");
 });
 
-afterEach(() => {
+afterEach(async () => {
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
   db.$client.close();
-  rmSync(base, cleanUp);
+  await rm(base, cleanUp);
 }, 40_000);
 
-/** Claude Code may still be closing, and Windows then keeps its folder. */
+/**
+ * Claude Code may still be closing, and Windows then keeps its folder. Wait
+ * without blocking, because the SDK needs its timers to close it.
+ */
 const cleanUp = { recursive: true, force: true, maxRetries: 20 };
 
 test("an API key on this computer is never used", async () => {
