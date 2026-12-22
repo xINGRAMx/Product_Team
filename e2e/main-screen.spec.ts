@@ -33,14 +33,3 @@ test("the whole team stays visible when the window gets narrower", async ({
   await page.setViewportSize({ width: 500, height: 900 });
   await expect(qa).toBeInViewport({ ratio: 1 });
 });
-
-test("nothing can be sent or run before the agents are connected", async ({
-  page,
-}) => {
-  await page.goto("/");
-  await expect(page.getByLabel("Message")).toBeDisabled();
-  for (const name of ["Send", "Pause", "Stop"]) {
-    await expect(page.getByRole("button", { name })).toBeDisabled();
-  }
-  await expect(page.getByText("Usage credits: not checked yet")).toBeVisible();
-});

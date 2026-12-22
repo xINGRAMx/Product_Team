@@ -1,5 +1,6 @@
 import type { Task } from "@/db/schema";
 import { team } from "@/lib/team";
+import { RichText } from "./rich-text";
 
 const statusLabels: Record<Task["status"], string> = {
   doing: "Doing",
@@ -15,7 +16,7 @@ export function Board({ tasks }: { tasks: Task[] }) {
   return (
     <section
       aria-labelledby="board-title"
-      className="flex min-w-0 flex-col gap-3.5 border-line bg-void/55 px-6 py-5 max-lg:border-t lg:border-l"
+      className="flex min-w-0 flex-col gap-3.5 border-line bg-void/55 px-6 py-5 max-lg:border-t lg:overflow-y-auto lg:border-l"
     >
       <h2 id="board-title" className="font-display font-semibold text-lg">
         Board
@@ -44,6 +45,14 @@ export function Board({ tasks }: { tasks: Task[] }) {
                 <span className="text-[13px] text-soft">
                   {agentName(task.agent)}
                 </span>
+                {task.result && (
+                  <details className="text-[13px]">
+                    <summary className="cursor-pointer py-1 text-soft">
+                      Read the report
+                    </summary>
+                    <RichText>{task.result}</RichText>
+                  </details>
+                )}
               </li>
             );
           })}

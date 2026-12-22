@@ -7,15 +7,16 @@ Engineer and QA. See README.md for commands.
 
 This outranks every other goal, including finishing a task.
 
-- Nothing may spend Claude usage credits or API credits. Agents run only through
-  Claude Code signed in with the user's subscription.
-- Never add an API key, or code that reads or asks for one. Remove
-  `ANTHROPIC_API_KEY` from the environment of every agent process.
-- Never change, link an agent to, or offer a button for usage credits or billing.
-- Before an agent starts, the app must confirm that usage credits are off. If it
-  can't tell, treat them as on and don't start.
+- Agents and subagents run only on the user's Claude subscription sign-in. They
+  never use usage credits or API credits.
+- Never add an API key, or code that asks for one.
+- Never change billing or usage credits, link an agent to them, or offer a button
+  for them. Don't build a checker for the credits setting either: the user
+  decided against it.
 - Don't use what can bill credits: Fable models, fast mode, cloud code reviews.
-- Don't connect any agent until these protections exist and are tested.
+- Start agents only through `src/guard/run-agent.ts`. A new agent needs an entry
+  in `src/guard/policy.ts`, and a new tool needs a rule in `src/guard/tools.ts`.
+- `agents/rules.md` gives every agent this rule. Keep it there.
 
 ## Conventions
 
