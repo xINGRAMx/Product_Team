@@ -1,0 +1,13 @@
+node_modules/
+.next/
+next-env.d.ts
+*.tsbuildinfo
+
+# Local database: chats, tasks and decisions stay on this computer
+/data/
+
+# Secrets never belong in this repo
+.env*
+
+/test-results/
+/playwright-report/
