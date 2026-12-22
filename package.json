@@ -46,6 +46,7 @@
     }
   },
   "allowScripts": {
-    "esbuild": false
+    "esbuild": false,
+    "better-sqlite3": false
   }
 }

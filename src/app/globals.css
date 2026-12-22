@@ -22,9 +22,10 @@ body {
   color-scheme: dark;
 }
 
-/* React Flow otherwise follows the system theme. */
+/* React Flow otherwise follows the system theme and paints its own background. */
 .react-flow {
   color-scheme: dark;
+  --xy-background-color: transparent;
 }
 
 :focus-visible {
