@@ -4,6 +4,7 @@ import {
   type AccountInfo,
   type HookCallback,
   type McpSdkServerConfigWithInstance,
+  type Query,
   query,
   type SDKMessage,
   type SDKUserMessage,
@@ -95,9 +96,10 @@ export async function runAgent(
     await finished.promise;
   }
 
+  let events: Query | undefined;
   let failure: AgentError | undefined;
   try {
-    const events = start({
+    events = start({
       prompt: prompt(),
       options: {
         ...lockedOptions(role),
@@ -143,7 +145,8 @@ export async function runAgent(
   } finally {
     signal?.removeEventListener("abort", stop);
     finished.resolve();
-    stop();
+    // Also ends Claude Code when nothing was sent to it.
+    events?.close();
   }
 }
 

@@ -25,8 +25,11 @@ afterEach(() => {
   vi.unstubAllEnvs();
   vi.restoreAllMocks();
   db.$client.close();
-  rmSync(base, { recursive: true, force: true, maxRetries: 10 });
-});
+  rmSync(base, cleanUp);
+}, 40_000);
+
+/** Claude Code may still be closing, and Windows then keeps its folder. */
+const cleanUp = { recursive: true, force: true, maxRetries: 20 };
 
 test("an API key on this computer is never used", async () => {
   vi.stubEnv("ANTHROPIC_API_KEY", "sk-ant-test-key");
